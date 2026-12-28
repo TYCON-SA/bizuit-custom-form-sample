@@ -17,7 +17,7 @@ Guía completa para desarrollar, testear y deployar custom forms en el ecosistem
 
 ### Prerrequisitos
 
-- Node.js 18+ y npm
+- Node.js 20.19+ y npm (con una versión anterior las pruebas no arrancan)
 - Git
 - Editor de código (VS Code recomendado)
 - HTTP server local (ej: `http-server` de npm)

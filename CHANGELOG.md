@@ -17,6 +17,21 @@ November 2025 and described forms this repository no longer has. What lives wher
 | what commit did what | `git log` |
 | what is broken or wanted | the repository's issues |
 
+## [1.3.1] - 2026-12-28
+
+The nightly dependency scan was red again: `form-template` carried 5 high findings, from two
+packages it does not declare itself. Every new product copies them with its first form.
+
+### Changed
+
+- **`axios` 1.20.0 -> 1.23.0** in `form-template/package-lock.json` (GHSA-26pv-57r2-4g6r,
+  GHSA-6746-99mh-37fc). It comes from `@tyconsa/bizuit-form-sdk`, whose range already accepts it.
+- **`parse5` 7.3.0 -> 8.1.1**, pinned with `overrides` in `form-template/package.json`
+  (GHSA-wp8c-jm64-5g84). It comes from `jest-environment-jsdom`, and updating that one does not
+  help: its newest version (30.5.2) still brings `parse5` 7. Tests only, it is not in the bundle.
+- **The tests now need Node 20.19 or later**, because `parse5` 8 is ESM only. The workflows here
+  already use Node 20.
+
 ## [1.3.0] - 2026-11-19
 
 A new product created from this template had its first pull request stopped by problems that
