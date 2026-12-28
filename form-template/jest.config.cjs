@@ -3,6 +3,10 @@
 
 /** @type {import('jest').Config} */
 module.exports = {
+  // jsdom needs parse5, and every parse5 7.x has a high advisory (GHSA-wp8c-jm64-5g84). The newest
+  // jest-environment-jsdom (30.5.2) still brings 7.x, so package.json pins 8.x in "overrides".
+  // parse5 8 is ESM only: the tests need Node 20.19 or later. Remove the override once
+  // `npm ls parse5` shows 8.1.1 or later without it.
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
 
